@@ -1,1 +1,127 @@
-null
+[
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "'Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\\n\\n' + str(input['joke'])"
+        }
+      }
+    ],
+    "responses": [
+      "Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)",
+      "Broad: The experience is shared by most humans in modern society",
+      "Moderate: The experience is common but limited to certain demographics or life stages",
+      "Narrow: The experience is specific to particular groups, professions, or cultures",
+      "Niche: The experience is highly specialized or obscure to most people"
+    ],
+    "output": {
+      "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "'Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\\n\\n' + str(input['joke'])"
+        }
+      }
+    ],
+    "responses": [
+      "Profound: Reveals deep psychological truth or exposes fundamental human contradiction",
+      "Insightful: Articulates something true that people recognize but don't usually express",
+      "Observant: Makes an accurate observation about human behavior without deeper insight",
+      "Surface: Describes a common experience without any meaningful observation",
+      "Shallow: No insight into human nature; purely descriptive or nonsensical"
+    ],
+    "output": {
+      "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "'Evaluate the SPECIFICITY BALANCE in this joke:\\n\\n' + str(input['joke'])"
+        }
+      }
+    ],
+    "responses": [
+      "Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive",
+      "Well Balanced: Good use of specificity to create broad recognition",
+      "Acceptable: Reasonable balance, though could be more vivid or more universal",
+      "Imbalanced: Either too vague to resonate or too specific to include most people",
+      "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"
+    ],
+    "output": {
+      "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "'Evaluate the EMOTIONAL RESONANCE in this joke:\\n\\n' + str(input['joke'])"
+        }
+      }
+    ],
+    "responses": [
+      "Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected",
+      "Resonant: Creates clear emotional connection; audience feels recognized and validated",
+      "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement",
+      "Weakly Resonant: Minimal emotional response; recognition without real feeling",
+      "Not Resonant: No emotional connection; purely intellectual or fails to engage"
+    ],
+    "output": {
+      "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "'Evaluate the YOU TOO? FACTOR in this joke:\\n\\n' + str(input['joke'])"
+        }
+      }
+    ],
+    "responses": [
+      "Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment",
+      "Present: Addresses experiences people don't usually discuss; creates meaningful connection",
+      "Somewhat Present: Touches on mildly private or unspoken experiences",
+      "Weakly Present: References common experiences without the element of hidden or private",
+      "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"
+    ],
+    "output": {
+      "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0"
+    }
+  }
+]

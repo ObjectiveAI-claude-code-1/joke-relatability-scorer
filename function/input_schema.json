@@ -1,1 +1,14 @@
-null
+{
+  "type": "object",
+  "description": "Input for the joke relatability scorer function.",
+  "properties": {
+    "joke": {
+      "anyOf": [
+        { "type": "string", "description": "A text joke (one-liner, story, observational humor, etc.)." },
+        { "type": "image", "description": "An image joke (meme, comic strip, screenshot, etc.)." },
+        { "type": "video", "description": "A video joke (stand-up clip, sketch, TikTok, etc.)." }
+      ]
+    }
+  },
+  "required": ["joke"]
+}

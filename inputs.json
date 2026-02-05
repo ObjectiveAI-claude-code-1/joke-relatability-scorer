@@ -1,1 +1,512 @@
-[]
+[
+  {
+    "value": { "joke": "I hate when I'm about to hug someone really sexy and then I hit the mirror." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nI hate when I'm about to hug someone really sexy and then I hit the mirror." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nI hate when I'm about to hug someone really sexy and then I hit the mirror." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nI hate when I'm about to hug someone really sexy and then I hit the mirror." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nI hate when I'm about to hug someone really sexy and then I hit the mirror." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nI hate when I'm about to hug someone really sexy and then I hit the mirror." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "Why do we call it 'rush hour' when nothing moves?" },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nWhy do we call it 'rush hour' when nothing moves?" }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nWhy do we call it 'rush hour' when nothing moves?" }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nWhy do we call it 'rush hour' when nothing moves?" }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nWhy do we call it 'rush hour' when nothing moves?" }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nWhy do we call it 'rush hour' when nothing moves?" }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "That awkward moment when you wave back at someone who wasn't actually waving at you, so you just pretend you were stretching." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nThat awkward moment when you wave back at someone who wasn't actually waving at you, so you just pretend you were stretching." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nThat awkward moment when you wave back at someone who wasn't actually waving at you, so you just pretend you were stretching." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nThat awkward moment when you wave back at someone who wasn't actually waving at you, so you just pretend you were stretching." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nThat awkward moment when you wave back at someone who wasn't actually waving at you, so you just pretend you were stretching." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nThat awkward moment when you wave back at someone who wasn't actually waving at you, so you just pretend you were stretching." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "I told my wife she was drawing her eyebrows too high. She looked surprised." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nI told my wife she was drawing her eyebrows too high. She looked surprised." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nI told my wife she was drawing her eyebrows too high. She looked surprised." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nI told my wife she was drawing her eyebrows too high. She looked surprised." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nI told my wife she was drawing her eyebrows too high. She looked surprised." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nI told my wife she was drawing her eyebrows too high. She looked surprised." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "Nothing makes me more productive than the last 10 minutes before I leave work." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nNothing makes me more productive than the last 10 minutes before I leave work." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nNothing makes me more productive than the last 10 minutes before I leave work." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nNothing makes me more productive than the last 10 minutes before I leave work." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nNothing makes me more productive than the last 10 minutes before I leave work." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nNothing makes me more productive than the last 10 minutes before I leave work." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "As a kid I was afraid of the dark. Now as an adult I'm afraid of the electricity bill, so I just sit in the dark." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nAs a kid I was afraid of the dark. Now as an adult I'm afraid of the electricity bill, so I just sit in the dark." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nAs a kid I was afraid of the dark. Now as an adult I'm afraid of the electricity bill, so I just sit in the dark." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nAs a kid I was afraid of the dark. Now as an adult I'm afraid of the electricity bill, so I just sit in the dark." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nAs a kid I was afraid of the dark. Now as an adult I'm afraid of the electricity bill, so I just sit in the dark." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nAs a kid I was afraid of the dark. Now as an adult I'm afraid of the electricity bill, so I just sit in the dark." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "The invention of the shovel was groundbreaking." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nThe invention of the shovel was groundbreaking." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nThe invention of the shovel was groundbreaking." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nThe invention of the shovel was groundbreaking." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nThe invention of the shovel was groundbreaking." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nThe invention of the shovel was groundbreaking." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "I spend 90% of my time worrying about things that never happen. The other 10% I spend worrying that I'm not worrying about the right things." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nI spend 90% of my time worrying about things that never happen. The other 10% I spend worrying that I'm not worrying about the right things." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nI spend 90% of my time worrying about things that never happen. The other 10% I spend worrying that I'm not worrying about the right things." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nI spend 90% of my time worrying about things that never happen. The other 10% I spend worrying that I'm not worrying about the right things." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nI spend 90% of my time worrying about things that never happen. The other 10% I spend worrying that I'm not worrying about the right things." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nI spend 90% of my time worrying about things that never happen. The other 10% I spend worrying that I'm not worrying about the right things." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "Parallel lines have so much in common. It's a shame they'll never meet." },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nParallel lines have so much in common. It's a shame they'll never meet." }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nParallel lines have so much in common. It's a shame they'll never meet." }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nParallel lines have so much in common. It's a shame they'll never meet." }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nParallel lines have so much in common. It's a shame they'll never meet." }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nParallel lines have so much in common. It's a shame they'll never meet." }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": { "joke": "You ever notice how when you're carrying groceries, you'd rather die than make two trips?" },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the universality of human experiences in humor. Your task is to assess whether a joke references experiences common to most humans, regardless of culture, profession, age, or background.\n\nConsider:\n- Does the joke reference experiences that most humans have had?\n- Is the core experience accessible without specialized knowledge?\n- Would people from different cultures and backgrounds recognize this experience?\n- Does the joke rely on niche, profession-specific, or culture-bound references?\n\nVote for the option that best describes the universality level of the experience referenced in this joke." },
+          { "role": "user", "content": "Evaluate the UNIVERSALITY OF EXPERIENCE in this joke:\n\nYou ever notice how when you're carrying groceries, you'd rather die than make two trips?" }
+        ],
+        "responses": ["Universal: The experience is shared by nearly all humans (biological needs, fundamental emotions, ubiquitous social situations)", "Broad: The experience is shared by most humans in modern society", "Moderate: The experience is common but limited to certain demographics or life stages", "Narrow: The experience is specific to particular groups, professions, or cultures", "Niche: The experience is highly specialized or obscure to most people"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating insight into human nature in humor. Your task is to assess whether a joke reveals something true, surprising, or illuminating about being human.\n\nConsider:\n- Does the joke reveal something true about human behavior or psychology?\n- Does it articulate something people feel but rarely express?\n- Does it expose contradictions, absurdities, or hidden truths about how we live?\n- Is the observation surprising yet immediately recognizable as accurate?\n- Does it go beyond surface-level description to genuine illumination?\n\nVote for the option that best describes the level of insight into human nature." },
+          { "role": "user", "content": "Evaluate the INSIGHT INTO HUMAN NATURE in this joke:\n\nYou ever notice how when you're carrying groceries, you'd rather die than make two trips?" }
+        ],
+        "responses": ["Profound: Reveals deep psychological truth or exposes fundamental human contradiction", "Insightful: Articulates something true that people recognize but don't usually express", "Observant: Makes an accurate observation about human behavior without deeper insight", "Surface: Describes a common experience without any meaningful observation", "Shallow: No insight into human nature; purely descriptive or nonsensical"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the balance between specificity and broad appeal in humor. The most relatable jokes use specific, vivid details to evoke universal feelings.\n\nConsider:\n- Does the joke use concrete, vivid details that create a clear mental image?\n- Do those details serve as portals to universal feelings rather than limiting the audience?\n- Is it specific enough to trigger recognition but broad enough for diverse audiences to relate?\n- Does it avoid being either too vague (no hook for recognition) or too narrow (excludes most people)?\n\nVote for the option that best describes the specificity balance." },
+          { "role": "user", "content": "Evaluate the SPECIFICITY BALANCE in this joke:\n\nYou ever notice how when you're carrying groceries, you'd rather die than make two trips?" }
+        ],
+        "responses": ["Perfectly Balanced: Specific details brilliantly evoke universal experience; vivid yet inclusive", "Well Balanced: Good use of specificity to create broad recognition", "Acceptable: Reasonable balance, though could be more vivid or more universal", "Imbalanced: Either too vague to resonate or too specific to include most people", "Poorly Balanced: Fails to find any useful balance; either generic platitude or excludes nearly everyone"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating emotional resonance in humor. Your task is to assess whether a joke creates an emotional response through recognition - making the audience feel understood, validated, or connected.\n\nConsider:\n- Does the joke trigger a feeling of recognition ('That's so true!')?\n- Does it validate experiences the audience may have felt alone in ('I'm not the only one!')?\n- Does it create a sense of connection between the joke-teller and audience?\n- Does it evoke nostalgia, relief, catharsis, or the warmth of shared experience?\n- Does the audience feel 'seen' or understood by this joke?\n\nVote for the option that best describes the emotional resonance." },
+          { "role": "user", "content": "Evaluate the EMOTIONAL RESONANCE in this joke:\n\nYou ever notice how when you're carrying groceries, you'd rather die than make two trips?" }
+        ],
+        "responses": ["Deeply Resonant: Creates strong emotional response; audience feels profoundly understood or connected", "Resonant: Creates clear emotional connection; audience feels recognized and validated", "Somewhat Resonant: Triggers mild recognition or validation; modest emotional engagement", "Weakly Resonant: Minimal emotional response; recognition without real feeling", "Not Resonant: No emotional connection; purely intellectual or fails to engage"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          { "role": "system", "content": "You are an expert at evaluating the 'You Too?' factor in humor - the degree to which a joke makes people feel less alone by naming experiences they thought were unique to them.\n\nConsider:\n- Does the joke name an experience people often feel alone in?\n- Does it address something people do privately, think secretly, or feel embarrassed about?\n- Would the audience think 'I thought I was the only one' or 'I've never told anyone I do that'?\n- Does it create intimacy by revealing shared but unspoken experiences?\n- Does it make the audience feel less isolated in their quirks, fears, or behaviors?\n\nVote for the option that best describes the 'You Too?' factor." },
+          { "role": "user", "content": "Evaluate the YOU TOO? FACTOR in this joke:\n\nYou ever notice how when you're carrying groceries, you'd rather die than make two trips?" }
+        ],
+        "responses": ["Strongly Present: Names a deeply personal experience most people hide; creates profound 'I'm not alone' moment", "Present: Addresses experiences people don't usually discuss; creates meaningful connection", "Somewhat Present: Touches on mildly private or unspoken experiences", "Weakly Present: References common experiences without the element of hidden or private", "Absent: No 'You Too?' element; the experience is openly discussed and fully normalized"],
+        "output": { "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.75 + output['scores'][2] * 0.5 + output['scores'][3] * 0.25 + output['scores'][4] * 0.0" }
+      }
+    ],
+    "outputLength": null
+  }
+]
